@@ -1,0 +1,1 @@
+Welcome to the cube-bookstore wiki!
