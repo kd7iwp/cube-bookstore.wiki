@@ -18,7 +18,14 @@ WHERE `status` = 'P'
 
 This one is more complex and will give you the title of a book, show how many times it appears, the book price, how much the seller was actually paid (90% of book price), the date the book was marked as sold, and the date when it was marked Seller Paid. It finds its books based on the log of when they were marked as Seller Paid, not when they were sold.
 <pre>
-SELECT books_book.id 'ID', books_metabook.title 'Title', COUNT(books_book.id) 'Number Sold', SUM(books_book.price) 'Price', ROUND(.9 * SUM(books_book.price), 2) 'Seller Paid Amount', books_book.sell_date 'Sold On', books_log.`when` 'Logged as Seller Paid', auth_user.username 'Seller Paid by'
+SELECT books_book.id 'ID', 
+	books_metabook.title 'Title', 
+	COUNT(books_book.id) 'Number Sold', 
+	SUM(books_book.price) 'Price', 
+	ROUND(.9 * SUM(books_book.price), 2) 'Seller Paid Amount', 
+	books_book.sell_date 'Sold On', 
+	books_log.`when` 'Logged as Seller Paid', 
+	auth_user.username 'Seller Paid by'
 FROM books_log
 LEFT JOIN books_book ON books_log.book_id = books_book.id
 LEFT JOIN books_metabook ON books_book.metabook_id = books_metabook.id
