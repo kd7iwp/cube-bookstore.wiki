@@ -27,3 +27,29 @@ WHERE books_log.`action` = 'P' AND books_log.`when` >= '2014-01-01'
 GROUP BY books_book.id
 ORDER BY books_book.id
 </pre>
+
+This query shows all of the books that have ever been sold but are not marked as 'Seller Paid'. It also gives contact info for the sellers.
+<pre>
+SELECT books_book.id 'ID', 
+	books_book.status 'Current Status',
+	books_metabook.title 'Title', 
+	books_book.price 'Price', 
+	books_book.sell_date 'Sold On', 
+	seller.username 'Seller',
+	seller.email 'Seller Email',
+	auth_user.username 'Marked Sold by'
+FROM books_log
+LEFT JOIN books_book ON books_log.book_id = books_book.id
+LEFT JOIN books_metabook ON books_book.metabook_id = books_metabook.id
+LEFT JOIN auth_user ON books_log.who_id = auth_user.id
+LEFT JOIN auth_user AS seller ON books_book.seller_id = seller.id
+WHERE books_log.`action` = 'S' 
+	AND books_book.id NOT IN (
+		SELECT books_book.id AS 'bookId'
+		FROM books_log
+			INNER JOIN books_book ON books_log.book_id = books_book.id 
+		WHERE books_log.`action` = 'P'
+	)
+GROUP BY books_book.id
+ORDER BY books_log.`when`
+</pre>
