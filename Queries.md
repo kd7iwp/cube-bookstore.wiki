@@ -51,6 +51,7 @@ LEFT JOIN books_metabook ON books_book.metabook_id = books_metabook.id
 LEFT JOIN auth_user ON books_log.who_id = auth_user.id
 LEFT JOIN auth_user AS seller ON books_book.seller_id = seller.id
 WHERE books_log.`action` = 'S' 
+	AND books_book.sell_date > '2014-06-06'
 	AND books_book.id NOT IN (
 		SELECT books_book.id AS 'bookId'
 		FROM books_log
