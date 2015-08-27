@@ -61,3 +61,13 @@ WHERE books_log.`action` = 'S'
 GROUP BY books_book.id
 ORDER BY books_log.`when`
 </pre>
+
+There are a variety of book statuses and here they are:
+
+F : For Sale
+M : Missing
+O : On Hold
+P : Seller Paid
+S : Sold
+D : Deleted
+T : To Be Deleted
